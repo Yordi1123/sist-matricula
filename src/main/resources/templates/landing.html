@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>I.E. Experimental — Universidad Nacional del Santa | Nuevo Chimbote</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link th:href="@{/css/institutional.css}" rel="stylesheet">
+</head>
+<body>
+
+<!-- Navbar Institucional -->
+<nav class="navbar navbar-expand-lg landing-navbar sticky-top">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none" th:href="@{/}">
+            <span class="brand-crest">IE</span>
+            <div class="lh-sm">
+                <div class="fw-bold" style="color: var(--ink-primary); font-size: 1rem;">I.E. Experimental</div>
+                <small style="color: var(--brand-copper-dark); font-size: 0.74rem; font-weight: 600;">Universidad Nacional del Santa</small>
+            </div>
+        </a>
+
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#landingNav"
+                aria-controls="landingNav" aria-expanded="false" aria-label="Menú">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="landingNav">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+                <li class="nav-item"><a class="nav-link" href="#nosotros">Nosotros</a></li>
+                <li class="nav-item"><a class="nav-link" href="#niveles">Niveles Educativos</a></li>
+                <li class="nav-item"><a class="nav-link" href="#matricula">Proceso de Matrícula</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+            </ul>
+            <div class="d-flex align-items-center gap-2">
+                <a th:if="${!autenticado}" th:href="@{/login}" class="btn btn-brand-primary d-inline-flex align-items-center gap-2">
+                    <i class="bi bi-shield-lock-fill"></i>
+                    <span>Acceso Administrativo</span>
+                </a>
+                <a th:if="${autenticado}" th:href="@{/admin}" class="btn btn-brand-primary d-inline-flex align-items-center gap-2">
+                    <i class="bi bi-grid-1x2-fill"></i>
+                    <span>Ir al Panel</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Institucional -->
+<header class="hero-institutional page-transition-target">
+    <div class="container hero-content">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <div class="hero-badge mb-4">
+                    <i class="bi bi-award-fill"></i>
+                    <span>Facultad de Educación y Humanidades • UNS • Nuevo Chimbote</span>
+                </div>
+                <h1 class="font-editorial display-5 fw-bold mb-4" style="line-height: 1.16;">
+                    Formación integral con innovación pedagógica y respaldo universitario
+                </h1>
+                <p class="lead mb-4" style="color: rgba(250, 246, 241, 0.88); font-size: 1.08rem; max-width: 600px;">
+                    La <strong>Institución Educativa Experimental de la Universidad Nacional del Santa</strong> brinda educación básica regular en los niveles de <strong>Inicial, Primaria y Secundaria</strong>, integrando ciencia, arte, valores e investigación educativa en el corazón de Nuevo Chimbote.
+                </p>
+                <div class="d-flex flex-wrap gap-3 pt-1">
+                    <a th:href="${autenticado} ? @{/admin} : @{/login}" class="btn btn-brand-light btn-lg d-inline-flex align-items-center gap-2">
+                        <i class="bi bi-arrow-right-circle-fill"></i>
+                        <span th:text="${autenticado} ? 'Ingresar al Panel' : 'Intranet de Matrículas'">Intranet de Matrículas</span>
+                    </a>
+                    <a href="#matricula" class="btn btn-outline-light btn-lg d-inline-flex align-items-center gap-2"
+                       style="border-color: rgba(216, 180, 132, 0.55); color: #FAF6F1;">
+                        <i class="bi bi-journal-text"></i>
+                        <span>Ver Proceso 2026</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="hero-glass-card">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <span class="small text-uppercase fw-bold" style="color: var(--brand-brandy); letter-spacing: 0.08em;">
+                            Campaña Escolar
+                        </span>
+                        <span class="badge rounded-pill px-3 py-2" style="background-color: var(--brand-brandy); color: var(--brand-tabasco-deep);">
+                            Año Lectivo 2026
+                        </span>
+                    </div>
+                    <h3 class="font-editorial h4 text-white mb-3">Portal de Gestión de Matrículas</h3>
+                    <p class="small mb-4" style="color: rgba(250, 246, 241, 0.82);">
+                        Plataforma institucional para el registro centralizado de apoderados, estudiantes y seguimiento transparente de cada etapa de matrícula.
+                    </p>
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="hero-stat-item">
+                                <div class="fw-bold fs-4 text-white">3 Niveles</div>
+                                <div class="small" style="color: var(--brand-brandy);">Inicial, Primaria y Secundaria</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="hero-stat-item">
+                                <div class="fw-bold fs-4 text-white">UGEL Santa</div>
+                                <div class="small" style="color: var(--brand-brandy);">Campus Universitario UNS</div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="hero-stat-item d-flex align-items-center gap-3">
+                                <i class="bi bi-geo-alt-fill fs-4" style="color: var(--brand-brandy);"></i>
+                                <div class="small">
+                                    <div class="fw-semibold text-white">Av. Universitaria S/N — Nuevo Chimbote</div>
+                                    <div style="color: rgba(250, 246, 241, 0.72);">Zona Bellamar / 2.ª Puerta UNS, Áncash</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Sección Nosotros -->
+<section id="nosotros" class="section-pad reveal-on-scroll">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <span class="section-eyebrow">Identidad Institucional</span>
+                <h2 class="font-editorial fw-bold mb-3" style="font-size: 2rem;">
+                    Centro de aplicación pedagógica al servicio de la comunidad santeña
+                </h2>
+                <p style="color: var(--ink-secondary); line-height: 1.75;">
+                    Impulsada por la <strong>Facultad de Educación y Humanidades de la Universidad Nacional del Santa</strong>, nuestra institución constituye un espacio vivo de innovación pedagógica, investigación aplicada y excelencia académica, donde cada estudiante desarrolla plenamente sus capacidades cognitivas, artísticas, motoras y socioafectivas.
+                </p>
+                <div class="row g-3 mt-3">
+                    <div class="col-sm-6">
+                        <div class="surface-card p-3 h-100">
+                            <div class="fw-bold mb-1" style="color: var(--brand-tabasco);">
+                                <i class="bi bi-lightbulb-fill me-1"></i> Innovación Pedagógica
+                            </div>
+                            <p class="small mb-0" style="color: var(--ink-muted);">
+                                Metodologías activas articuladas con el enfoque formativo de la UNS.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="surface-card p-3 h-100">
+                            <div class="fw-bold mb-1" style="color: var(--brand-copper-dark);">
+                                <i class="bi bi-heart-fill me-1"></i> Formación Integral
+                            </div>
+                            <p class="small mb-0" style="color: var(--ink-muted);">
+                                Acompañamiento permanente en valores, cultura, deporte y ciudadanía.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="surface-card p-4 p-md-5" style="background: linear-gradient(145deg, #FFFFFF 0%, var(--brand-brandy-soft) 100%);">
+                    <h4 class="font-editorial fw-bold mb-4" style="color: var(--brand-tabasco);">Pilares de nuestra propuesta</h4>
+                    <div class="d-flex flex-column gap-3">
+                        <div class="d-flex gap-3">
+                            <div class="kpi-icon kpi-icon-tabasco flex-shrink-0"><i class="bi bi-book-half"></i></div>
+                            <div>
+                                <div class="fw-bold">Respaldo Académico Universitario</div>
+                                <div class="small" style="color: var(--ink-secondary);">Integrados al campus y entorno académico de la Universidad Nacional del Santa.</div>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-3">
+                            <div class="kpi-icon kpi-icon-tuscany flex-shrink-0"><i class="bi bi-people-fill"></i></div>
+                            <div>
+                                <div class="fw-bold">Comunidad Educativa Cercana</div>
+                                <div class="small" style="color: var(--ink-secondary);">Comunicación fluida entre dirección, docentes y padres de familia.</div>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-3">
+                            <div class="kpi-icon kpi-icon-copper flex-shrink-0"><i class="bi bi-laptop"></i></div>
+                            <div>
+                                <div class="fw-bold">Gestión Administrativa Digital</div>
+                                <div class="small" style="color: var(--ink-secondary);">Control ordenado de matrículas, pagos y validaciones en tiempo real.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Sección Niveles Educativos -->
+<section id="niveles" class="section-pad reveal-on-scroll" style="background-color: var(--surface-subtle); border-top: 1px solid var(--border-warm); border-bottom: 1px solid var(--border-warm);">
+    <div class="container">
+        <div class="text-center mx-auto mb-5" style="max-width: 660px;">
+            <span class="section-eyebrow">Oferta Educativa</span>
+            <h2 class="font-editorial fw-bold mb-2" style="font-size: 2rem;">Niveles de Educación Básica Regular</h2>
+            <p class="mb-0" style="color: var(--ink-secondary);">
+                Acompañamos el crecimiento académico y humano de nuestros estudiantes desde sus primeros aprendizajes hasta la culminación escolar.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="level-card">
+                    <div class="level-icon"><i class="bi bi-stars"></i></div>
+                    <span class="level-pill mb-2">3, 4 y 5 años</span>
+                    <h3 class="h5 fw-bold mt-2 mb-2">Nivel Inicial</h3>
+                    <p class="small mb-0" style="color: var(--ink-secondary); line-height: 1.65;">
+                        Fomentamos la curiosidad, el juego formativo, la psicomotricidad, la expresión artística y las bases socioafectivas en un ambiente seguro y acogedor.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="level-card">
+                    <div class="level-icon"><i class="bi bi-journal-bookmark-fill"></i></div>
+                    <span class="level-pill mb-2">1.° a 6.° Grado</span>
+                    <h3 class="h5 fw-bold mt-2 mb-2">Nivel Primaria</h3>
+                    <p class="small mb-0" style="color: var(--ink-secondary); line-height: 1.65;">
+                        Consolidamos la comprensión lectora, el razonamiento matemático, la indagación científica y los hábitos de estudio con aprendizaje colaborativo.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="level-card">
+                    <div class="level-icon"><i class="bi bi-mortarboard-fill"></i></div>
+                    <span class="level-pill mb-2">1.° a 5.° Grado</span>
+                    <h3 class="h5 fw-bold mt-2 mb-2">Nivel Secundaria</h3>
+                    <p class="small mb-0" style="color: var(--ink-secondary); line-height: 1.65;">
+                        Potenciamos el pensamiento crítico, la investigación escolar, las competencias digitales y la orientación vocacional rumbo a la educación superior.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Sección Proceso de Matrícula -->
+<section id="matricula" class="section-pad reveal-on-scroll">
+    <div class="container">
+        <div class="text-center mx-auto mb-5" style="max-width: 680px;">
+            <span class="section-eyebrow">Proceso Transparente</span>
+            <h2 class="font-editorial fw-bold mb-2" style="font-size: 2rem;">Flujo de Matrícula Escolar 2026</h2>
+            <p class="mb-0" style="color: var(--ink-secondary);">
+                Nuestro sistema administrativo organiza el trámite en cuatro etapas claras y verificables.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-sm-6 col-lg-3">
+                <div class="step-card">
+                    <span class="step-number">1</span>
+                    <h3 class="h6 fw-bold mb-2">Registro de Apoderado</h3>
+                    <p class="small mb-0" style="color: var(--ink-secondary);">
+                        Ingreso de datos del padre, madre o tutor legal con DNI y canales de contacto actualizados.
+                    </p>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="step-card">
+                    <span class="step-number">2</span>
+                    <h3 class="h6 fw-bold mb-2">Ficha del Estudiante</h3>
+                    <p class="small mb-0" style="color: var(--ink-secondary);">
+                        Vinculación del estudiante a su apoderado, definiendo nivel educativo y grado correspondiente.
+                    </p>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="step-card">
+                    <span class="step-number">3</span>
+                    <h3 class="h6 fw-bold mb-2">Pago y Validación</h3>
+                    <p class="small mb-0" style="color: var(--ink-secondary);">
+                        Registro del aporte de matrícula y verificación documentaria por secretaría académica.
+                    </p>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="step-card">
+                    <span class="step-number">4</span>
+                    <h3 class="h6 fw-bold mb-2">Matrícula Concluida</h3>
+                    <p class="small mb-0" style="color: var(--ink-secondary);">
+                        Confirmación oficial de vacante y habilitación del estudiante para el Año Lectivo 2026.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Sección Contacto + CTA -->
+<section id="contacto" class="section-pad pt-0 reveal-on-scroll">
+    <div class="container">
+        <div class="surface-card p-4 p-lg-5" style="border-top: 4px solid var(--brand-tabasco);">
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-7">
+                    <span class="section-eyebrow">Ubicación y Atención</span>
+                    <h2 class="font-editorial fw-bold mb-3" style="font-size: 1.85rem;">Contáctanos en Nuevo Chimbote</h2>
+                    <div class="row g-3 mt-1">
+                        <div class="col-md-6">
+                            <div class="d-flex gap-3 align-items-start">
+                                <div class="kpi-icon kpi-icon-tabasco flex-shrink-0"><i class="bi bi-geo-alt-fill"></i></div>
+                                <div class="small">
+                                    <div class="fw-bold">Dirección</div>
+                                    <div style="color: var(--ink-secondary);">Av. Universitaria S/N — Campus UNS (Zona Bellamar / Urb. Nicolás Garatea), Nuevo Chimbote, Áncash.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex gap-3 align-items-start">
+                                <div class="kpi-icon kpi-icon-copper flex-shrink-0"><i class="bi bi-telephone-fill"></i></div>
+                                <div class="small">
+                                    <div class="fw-bold">Central Telefónica</div>
+                                    <div style="color: var(--ink-secondary);">(043) 604451 / (043) 310445</div>
+                                    <div class="fw-bold mt-2">Correo Institucional</div>
+                                    <div style="color: var(--ink-secondary);">ceex@uns.edu.pe</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5 text-lg-end">
+                    <div class="p-4 rounded-4" style="background-color: var(--brand-brandy-soft); border: 1px solid rgba(177, 107, 47, 0.28);">
+                        <div class="fw-bold mb-1" style="color: var(--brand-tabasco);">¿Eres personal administrativo?</div>
+                        <p class="small mb-3" style="color: var(--ink-secondary);">
+                            Accede al panel de control para gestionar apoderados, estudiantes y estados de matrícula.
+                        </p>
+                        <a th:href="${autenticado} ? @{/admin} : @{/login}" class="btn btn-brand-primary w-100">
+                            <i class="bi bi-box-arrow-in-right me-1"></i>
+                            <span th:text="${autenticado} ? 'Abrir Panel Administrativo' : 'Iniciar Sesión en Intranet'">Iniciar Sesión en Intranet</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="landing-footer py-4">
+    <div class="container">
+        <div class="row align-items-center g-3">
+            <div class="col-md-7">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="brand-crest" style="width: 34px; height: 34px; font-size: 0.9rem;">IE</span>
+                    <div class="small">
+                        <strong class="text-white">Institución Educativa Experimental — UNS</strong>
+                        <span class="d-block d-sm-inline ms-sm-2" style="color: rgba(216, 180, 132, 0.8);">
+                            Nuevo Chimbote, Áncash, Perú
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-5 text-md-end small">
+                <span>Sistema de Gestión de Matrículas • 2026</span>
+                <span class="mx-2">|</span>
+                <a th:href="@{/login}">Intranet</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/transitions.js}"></script>
+</body>
+</html>

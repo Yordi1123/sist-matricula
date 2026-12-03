@@ -3,54 +3,103 @@
       th:replace="~{fragments/layout :: layout(~{::content}, 'Matrículas')}">
 <body>
 <div th:fragment="content">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2>Matrículas</h2>
-        <a th:href="@{/matriculas/nueva}" class="btn btn-success">Nueva matrícula</a>
+    <div class="page-header-bar">
+        <div>
+            <h1 class="page-title font-editorial">Matrículas</h1>
+            <p class="page-subtitle">Control de registro, pagos y estados del proceso de matrícula escolar</p>
+        </div>
+        <a th:href="@{/matriculas/nueva}" class="btn btn-brand-primary d-inline-flex align-items-center gap-2">
+            <i class="bi bi-journal-plus"></i>
+            <span>Nueva Matrícula</span>
+        </a>
     </div>
-    <table class="table table-striped table-bordered align-middle">
-        <thead class="table-dark">
-        <tr>
-            <th>ID</th>
-            <th>Estudiante</th>
-            <th>Fecha matrícula</th>
-            <th>Año lectivo</th>
-            <th>Estado</th>
-            <th>Monto pagado</th>
-            <th>Acciones</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="matricula : ${matriculas}">
-            <td th:text="${matricula.id}"></td>
-            <td th:text="${matricula.estudiante.nombres} + ' ' + ${matricula.estudiante.apellidos}"></td>
-            <td th:text="${matricula.fechaMatricula}"></td>
-            <td th:text="${matricula.anioLectivo}"></td>
-            <td>
-                <span th:if="${matricula.estado.name() == 'PENDIENTE'}" class="badge bg-warning text-dark">Pendiente</span>
-                <span th:if="${matricula.estado.name() == 'PAGADO'}" class="badge bg-info text-dark">Pagado</span>
-                <span th:if="${matricula.estado.name() == 'VALIDADO'}" class="badge bg-primary">Validado</span>
-                <span th:if="${matricula.estado.name() == 'CONCLUIDO'}" class="badge bg-success">Concluido</span>
-                <span th:if="${matricula.estado.name() == 'ANULADO'}" class="badge bg-danger">Anulado</span>
-            </td>
-            <td th:text="|S/ ${matricula.montoPagado}|"></td>
-            <td>
-                <div class="btn-group">
-                    <button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle"
-                            data-bs-toggle="dropdown">
-                        Cambiar estado
-                    </button>
-                    <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" th:href="@{/matriculas/estado/{id}/PENDIENTE(id=${matricula.id})}">Pendiente</a></li>
-                        <li><a class="dropdown-item" th:href="@{/matriculas/estado/{id}/PAGADO(id=${matricula.id})}">Pagado</a></li>
-                        <li><a class="dropdown-item" th:href="@{/matriculas/estado/{id}/VALIDADO(id=${matricula.id})}">Validado</a></li>
-                        <li><a class="dropdown-item" th:href="@{/matriculas/estado/{id}/CONCLUIDO(id=${matricula.id})}">Concluido</a></li>
-                        <li><a class="dropdown-item" th:href="@{/matriculas/estado/{id}/ANULADO(id=${matricula.id})}">Anulado</a></li>
-                    </ul>
-                </div>
-            </td>
-        </tr>
-        </tbody>
-    </table>
+
+    <div class="surface-card overflow-hidden">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 px-4 py-3 border-bottom"
+             style="border-color: var(--border-warm) !important;">
+            <div class="small fw-semibold" style="color: var(--ink-secondary);">
+                <i class="bi bi-journal-check me-1" style="color: var(--brand-tabasco);"></i>
+                <span th:text="|${#lists.size(matriculas)} matrículas|">0 matrículas</span>
+            </div>
+            <div class="input-group input-group-sm" style="max-width: 320px;">
+                <span class="input-group-text bg-white" style="border-color: var(--border-warm); color: var(--ink-muted);">
+                    <i class="bi bi-search"></i>
+                </span>
+                <input type="text" id="filterMatriculas" class="form-control" placeholder="Buscar por estudiante, año o estado...">
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-institutional" id="tableMatriculas">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Estudiante</th>
+                    <th>Fecha</th>
+                    <th>Año</th>
+                    <th>Estado</th>
+                    <th>Monto pagado</th>
+                    <th class="text-end">Cambiar estado</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:if="${#lists.isEmpty(matriculas)}">
+                    <td colspan="7" class="text-center py-5" style="color: var(--ink-muted);">
+                        <i class="bi bi-inbox fs-3 d-block mb-2"></i>
+                        No hay matrículas registradas todavía.
+                    </td>
+                </tr>
+                <tr th:each="matricula : ${matriculas}">
+                    <td class="tabular-nums" style="color: var(--ink-muted);" th:text="${matricula.id}">1</td>
+                    <td>
+                        <div class="fw-semibold" th:text="${matricula.estudiante.nombres} + ' ' + ${matricula.estudiante.apellidos}">Estudiante</div>
+                        <small style="color: var(--ink-muted);"
+                               th:text="${matricula.observaciones != null and !matricula.observaciones.isEmpty()} ? ${matricula.observaciones} : (${matricula.estudiante.nivel} + ' ' + ${matricula.estudiante.grado})">Observaciones</small>
+                    </td>
+                    <td class="tabular-nums" th:text="${matricula.fechaMatricula}">2026-02-15</td>
+                    <td class="tabular-nums fw-semibold" th:text="${matricula.anioLectivo}">2026</td>
+                    <td>
+                        <span th:if="${matricula.estado.name() == 'PENDIENTE'}" class="status-badge status-pendiente"><i class="bi bi-clock-fill"></i> Pendiente</span>
+                        <span th:if="${matricula.estado.name() == 'PAGADO'}" class="status-badge status-pagado"><i class="bi bi-credit-card-fill"></i> Pagado</span>
+                        <span th:if="${matricula.estado.name() == 'VALIDADO'}" class="status-badge status-validado"><i class="bi bi-patch-check-fill"></i> Validado</span>
+                        <span th:if="${matricula.estado.name() == 'CONCLUIDO'}" class="status-badge status-concluido"><i class="bi bi-check-circle-fill"></i> Concluido</span>
+                        <span th:if="${matricula.estado.name() == 'ANULADO'}" class="status-badge status-anulado"><i class="bi bi-x-circle-fill"></i> Anulado</span>
+                    </td>
+                    <td class="fw-semibold tabular-nums"
+                        th:text="|S/ ${#numbers.formatDecimal(matricula.montoPagado, 1, 'COMMA', 2, 'POINT')}|">S/ 0.00</td>
+                    <td class="text-end">
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-brand-outline btn-sm dropdown-toggle"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                Actualizar
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end shadow-sm" style="border-color: var(--border-warm);">
+                                <li><a class="dropdown-item" th:href="@{/matriculas/estado/{id}/PENDIENTE(id=${matricula.id})}"><i class="bi bi-clock me-2 text-warning"></i>Pendiente</a></li>
+                                <li><a class="dropdown-item" th:href="@{/matriculas/estado/{id}/PAGADO(id=${matricula.id})}"><i class="bi bi-credit-card me-2" style="color: var(--brand-tuscany);"></i>Pagado</a></li>
+                                <li><a class="dropdown-item" th:href="@{/matriculas/estado/{id}/VALIDADO(id=${matricula.id})}"><i class="bi bi-patch-check me-2 text-primary"></i>Validado</a></li>
+                                <li><a class="dropdown-item" th:href="@{/matriculas/estado/{id}/CONCLUIDO(id=${matricula.id})}"><i class="bi bi-check-circle me-2 text-success"></i>Concluido</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item text-danger" th:href="@{/matriculas/estado/{id}/ANULADO(id=${matricula.id})}"><i class="bi bi-x-circle me-2"></i>Anulado</a></li>
+                            </ul>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const filterInput = document.getElementById('filterMatriculas');
+        if (filterInput) {
+            filterInput.addEventListener('input', (e) => {
+                const q = e.target.value.toLowerCase();
+                document.querySelectorAll('#tableMatriculas tbody tr').forEach(row => {
+                    row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+                });
+            });
+        }
+    </script>
 </div>
 </body>
 </html>

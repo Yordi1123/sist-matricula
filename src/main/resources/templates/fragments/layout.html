@@ -3,31 +3,166 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title th:text="${titulo} + ' | Sistema de Matrículas'">Sistema de Matrículas</title>
+    <title th:text="${titulo} + ' | I.E. Experimental — UNS'">Panel Administrativo | I.E. Experimental — UNS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link th:href="@{/css/institutional.css}" rel="stylesheet">
 </head>
 <body>
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
-    <div class="container">
-        <a class="navbar-brand" th:href="@{/}">I.E. Experimental</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link" th:href="@{/}">Inicio</a></li>
-                <li class="nav-item"><a class="nav-link" th:href="@{/apoderados}">Apoderados</a></li>
-                <li class="nav-item"><a class="nav-link" th:href="@{/estudiantes}">Estudiantes</a></li>
-                <li class="nav-item"><a class="nav-link" th:href="@{/matriculas}">Matrículas</a></li>
-            </ul>
+<div class="admin-wrapper">
+
+    <!-- Sidebar fijo (Desktop) -->
+    <aside class="admin-sidebar">
+        <div class="sidebar-header d-flex align-items-center gap-3">
+            <span class="brand-crest">IE</span>
+            <div class="lh-sm">
+                <div class="fw-bold text-white" style="font-size: 0.96rem;">I.E. Experimental</div>
+                <small style="color: var(--brand-brandy); font-size: 0.74rem;">Universidad Nacional del Santa</small>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="sidebar-section-label">Principal</div>
+            <a th:href="@{/admin}"
+               class="sidebar-link"
+               th:classappend="${currentPath == '/admin' or currentPath == '/admin/'} ? ' active' : ''">
+                <i class="bi bi-grid-1x2-fill"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <div class="sidebar-section-label mt-4">Gestión de Matrículas</div>
+            <a th:href="@{/apoderados}"
+               class="sidebar-link"
+               th:classappend="${currentPath != null and #strings.startsWith(currentPath, '/apoderados')} ? ' active' : ''">
+                <i class="bi bi-people-fill"></i>
+                <span>Apoderados</span>
+            </a>
+            <a th:href="@{/estudiantes}"
+               class="sidebar-link"
+               th:classappend="${currentPath != null and #strings.startsWith(currentPath, '/estudiantes')} ? ' active' : ''">
+                <i class="bi bi-mortarboard-fill"></i>
+                <span>Estudiantes</span>
+            </a>
+            <a th:href="@{/matriculas}"
+               class="sidebar-link"
+               th:classappend="${currentPath != null and #strings.startsWith(currentPath, '/matriculas')} ? ' active' : ''">
+                <i class="bi bi-journal-check"></i>
+                <span>Matrículas</span>
+            </a>
+
+            <div class="sidebar-section-label mt-4">Portal</div>
+            <a th:href="@{/}" class="sidebar-link">
+                <i class="bi bi-globe2"></i>
+                <span>Ver Landing Page</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="small" style="color: rgba(216, 180, 132, 0.78);">
+                <i class="bi bi-geo-alt-fill me-1"></i> Nuevo Chimbote, Áncash
+            </div>
+            <div style="font-size: 0.72rem; color: rgba(250, 246, 241, 0.55);">UGEL Santa • Año Lectivo 2026</div>
+        </div>
+    </aside>
+
+    <!-- Offcanvas Sidebar (Mobile) -->
+    <div class="offcanvas offcanvas-start offcanvas-institutional" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel">
+        <div class="offcanvas-header border-bottom" style="border-color: rgba(216, 180, 132, 0.16) !important;">
+            <div class="d-flex align-items-center gap-2" id="mobileSidebarLabel">
+                <span class="brand-crest">IE</span>
+                <div class="lh-sm">
+                    <div class="fw-bold text-white" style="font-size: 0.95rem;">I.E. Experimental</div>
+                    <small style="color: var(--brand-brandy); font-size: 0.72rem;">UNS — Nuevo Chimbote</small>
+                </div>
+            </div>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+        </div>
+        <div class="offcanvas-body px-3 py-3">
+            <div class="sidebar-section-label">Principal</div>
+            <a th:href="@{/admin}"
+               class="sidebar-link"
+               th:classappend="${currentPath == '/admin' or currentPath == '/admin/'} ? ' active' : ''">
+                <i class="bi bi-grid-1x2-fill"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <div class="sidebar-section-label mt-4">Gestión de Matrículas</div>
+            <a th:href="@{/apoderados}"
+               class="sidebar-link"
+               th:classappend="${currentPath != null and #strings.startsWith(currentPath, '/apoderados')} ? ' active' : ''">
+                <i class="bi bi-people-fill"></i>
+                <span>Apoderados</span>
+            </a>
+            <a th:href="@{/estudiantes}"
+               class="sidebar-link"
+               th:classappend="${currentPath != null and #strings.startsWith(currentPath, '/estudiantes')} ? ' active' : ''">
+                <i class="bi bi-mortarboard-fill"></i>
+                <span>Estudiantes</span>
+            </a>
+            <a th:href="@{/matriculas}"
+               class="sidebar-link"
+               th:classappend="${currentPath != null and #strings.startsWith(currentPath, '/matriculas')} ? ' active' : ''">
+                <i class="bi bi-journal-check"></i>
+                <span>Matrículas</span>
+            </a>
+
+            <div class="sidebar-section-label mt-4">Portal</div>
+            <a th:href="@{/}" class="sidebar-link">
+                <i class="bi bi-globe2"></i>
+                <span>Ver Landing Page</span>
+            </a>
         </div>
     </div>
-</nav>
 
-<div class="container mb-5">
-    <div th:replace="${content}"></div>
+    <!-- Área principal -->
+    <div class="admin-main">
+        <header class="admin-topbar">
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn btn-brand-outline btn-sm d-lg-none" type="button"
+                        data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar" aria-controls="mobileSidebar">
+                    <i class="bi bi-list fs-5"></i>
+                </button>
+                <div>
+                    <div class="fw-bold" style="font-size: 1.02rem; color: var(--ink-primary);" th:text="${titulo}">Panel</div>
+                    <div class="d-none d-sm-block" style="font-size: 0.76rem; color: var(--ink-muted);">
+                        Sistema Integrado de Gestión de Matrículas
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+                <span class="academic-pill d-none d-md-inline-flex align-items-center gap-1">
+                    <i class="bi bi-calendar3"></i> Año Lectivo 2026
+                </span>
+
+                <div class="d-flex align-items-center gap-2" th:if="${usuarioActual != null}">
+                    <span class="user-avatar-chip"
+                          th:text="${#strings.substring(usuarioActual.nombreCompleto, 0, 1)}">A</span>
+                    <div class="d-none d-md-block lh-sm">
+                        <div class="fw-semibold" style="font-size: 0.85rem;" th:text="${usuarioActual.nombreCompleto}">Administrador</div>
+                        <div style="font-size: 0.72rem; color: var(--ink-muted);" th:text="${usuarioActual.rol}">ADMIN</div>
+                    </div>
+                </div>
+
+                <form th:action="@{/logout}" method="post" class="m-0">
+                    <button type="submit" class="btn btn-soft-danger btn-sm d-inline-flex align-items-center gap-1" title="Cerrar sesión">
+                        <i class="bi bi-box-arrow-right"></i>
+                        <span class="d-none d-sm-inline">Salir</span>
+                    </button>
+                </form>
+            </div>
+        </header>
+
+        <main class="admin-content page-transition-target">
+            <div th:replace="${content}"></div>
+        </main>
+    </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/transitions.js}"></script>
 </body>
 </html>

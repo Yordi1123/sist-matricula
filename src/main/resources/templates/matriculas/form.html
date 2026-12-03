@@ -1,34 +1,57 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{fragments/layout :: layout(~{::content}, 'Nueva matrícula')}">
+      th:replace="~{fragments/layout :: layout(~{::content}, 'Nueva Matrícula')}">
 <body>
 <div th:fragment="content">
-    <h2 class="mb-4">Nueva matrícula</h2>
-    <form th:action="@{/matriculas/registrar}" th:object="${matricula}" method="post">
-        <div class="mb-3">
-            <label class="form-label">Estudiante</label>
-            <select class="form-select" th:field="*{estudiante}" required>
-                <option value="">-- Seleccione un estudiante --</option>
-                <option th:each="e : ${estudiantes}"
-                        th:value="${e.id}"
-                        th:text="${e.nombres} + ' ' + ${e.apellidos}"></option>
-            </select>
+    <div class="mx-auto" style="max-width: 760px;">
+        <div class="page-header-bar">
+            <div>
+                <h1 class="page-title font-editorial">Registrar Nueva Matrícula</h1>
+                <p class="page-subtitle">Se iniciará automáticamente con la fecha actual y estado <strong>Pendiente</strong></p>
+            </div>
+            <a th:href="@{/matriculas}" class="btn btn-brand-outline btn-sm">
+                <i class="bi bi-arrow-left me-1"></i> Volver
+            </a>
         </div>
-        <div class="mb-3">
-            <label class="form-label">Año lectivo</label>
-            <input type="number" class="form-control" th:field="*{anioLectivo}" required>
+
+        <div class="surface-card p-4 p-md-5">
+            <form th:action="@{/matriculas/registrar}" th:object="${matricula}" method="post">
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label class="form-label">Estudiante <span class="text-danger">*</span></label>
+                        <select class="form-select" th:field="*{estudiante}" required>
+                            <option value="">-- Seleccione un estudiante --</option>
+                            <option th:each="e : ${estudiantes}"
+                                    th:value="${e.id}"
+                                    th:text="${e.nombres} + ' ' + ${e.apellidos} + ' — ' + ${e.nivel} + ' ' + ${e.grado} + ' (DNI: ' + ${e.dni} + ')'"></option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Año lectivo <span class="text-danger">*</span></label>
+                        <input type="number" class="form-control tabular-nums" th:field="*{anioLectivo}"
+                               placeholder="2026" min="2020" max="2100" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Monto pagado (S/) <span class="text-danger">*</span></label>
+                        <input type="number" step="0.01" min="0" class="form-control tabular-nums"
+                               th:field="*{montoPagado}" placeholder="0.00" required>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Observaciones</label>
+                        <textarea class="form-control" th:field="*{observaciones}" rows="3"
+                                  placeholder="Detalle de pago, comprobante o documentación pendiente..."></textarea>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top" style="border-color: var(--border-warm) !important;">
+                    <a th:href="@{/matriculas}" class="btn btn-brand-outline">Cancelar</a>
+                    <button type="submit" class="btn btn-brand-primary">
+                        <i class="bi bi-journal-check me-1"></i> Registrar Matrícula
+                    </button>
+                </div>
+            </form>
         </div>
-        <div class="mb-3">
-            <label class="form-label">Monto pagado</label>
-            <input type="number" step="0.01" min="0" class="form-control" th:field="*{montoPagado}" required>
-        </div>
-        <div class="mb-3">
-            <label class="form-label">Observaciones</label>
-            <textarea class="form-control" th:field="*{observaciones}" rows="3"></textarea>
-        </div>
-        <button type="submit" class="btn btn-success">Registrar</button>
-        <a th:href="@{/matriculas}" class="btn btn-secondary">Cancelar</a>
-    </form>
+    </div>
 </div>
 </body>
 </html>

@@ -39,6 +39,8 @@ services:
       JPA_SHOW_SQL: ${JPA_SHOW_SQL:-false}
       SQL_INIT_MODE: ${SQL_INIT_MODE:-always}
       THYMELEAF_CACHE: ${THYMELEAF_CACHE:-true}
+      APP_ADMIN_USERNAME: ${APP_ADMIN_USERNAME:-admin}
+      APP_ADMIN_PASSWORD: ${APP_ADMIN_PASSWORD:-Admin2026*}
       TZ: ${TZ:-America/Lima}
     ports:
       - "${APP_PORT:-8081}:8081"

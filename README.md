@@ -49,7 +49,10 @@ docker compose ps
 ```
 
 Abre en tu navegador:
-- **Aplicación:** http://localhost:8081/
+- **Landing Page Institucional:** http://localhost:8081/
+- **Login Administrativo:** http://localhost:8081/login
+  - Usuario inicial por defecto: `admin` / Contraseña: `Admin2026*` *(configurable mediante `APP_ADMIN_USERNAME` y `APP_ADMIN_PASSWORD` en `.env`)*
+- **Dashboard Administrativo:** http://localhost:8081/admin
 - **Healthcheck:** http://localhost:8081/actuator/health
 - **Adminer** *(con `--profile tools`)*: http://localhost:8082/ (Sistema: `PostgreSQL`, Servidor: `db`, Usuario/Clave/BD según `.env`)
 

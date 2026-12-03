@@ -1,34 +1,55 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{fragments/layout :: layout(~{::content}, 'Apoderado')}">
+      th:replace="~{fragments/layout :: layout(~{::content}, ${apoderado.id != null ? 'Editar Apoderado' : 'Nuevo Apoderado'})}">
 <body>
 <div th:fragment="content">
-    <h2 class="mb-4" th:text="${apoderado.id} != null ? 'Editar apoderado' : 'Nuevo apoderado'">Apoderado</h2>
-    <form th:action="@{/apoderados/guardar}" th:object="${apoderado}" method="post">
-        <input type="hidden" th:field="*{id}">
-        <div class="mb-3">
-            <label class="form-label">Nombres</label>
-            <input type="text" class="form-control" th:field="*{nombres}" required>
+    <div class="mx-auto" style="max-width: 760px;">
+        <div class="page-header-bar">
+            <div>
+                <h1 class="page-title font-editorial"
+                    th:text="${apoderado.id != null} ? 'Editar Apoderado' : 'Nuevo Apoderado'">Apoderado</h1>
+                <p class="page-subtitle">Completa los datos de identificación y contacto del padre o tutor legal</p>
+            </div>
+            <a th:href="@{/apoderados}" class="btn btn-brand-outline btn-sm">
+                <i class="bi bi-arrow-left me-1"></i> Volver
+            </a>
         </div>
-        <div class="mb-3">
-            <label class="form-label">Apellidos</label>
-            <input type="text" class="form-control" th:field="*{apellidos}" required>
+
+        <div class="surface-card p-4 p-md-5">
+            <form th:action="@{/apoderados/guardar}" th:object="${apoderado}" method="post">
+                <input type="hidden" th:field="*{id}">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Nombres <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" th:field="*{nombres}" placeholder="Ej. Juan Carlos" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Apellidos <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" th:field="*{apellidos}" placeholder="Ej. Quispe Mamani" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">DNI <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control tabular-nums" th:field="*{dni}" maxlength="8" placeholder="8 dígitos" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Teléfono</label>
+                        <input type="text" class="form-control tabular-nums" th:field="*{telefono}" placeholder="Ej. 987654321">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Correo electrónico</label>
+                        <input type="email" class="form-control" th:field="*{email}" placeholder="correo@ejemplo.com">
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top" style="border-color: var(--border-warm) !important;">
+                    <a th:href="@{/apoderados}" class="btn btn-brand-outline">Cancelar</a>
+                    <button type="submit" class="btn btn-brand-primary">
+                        <i class="bi bi-check-lg me-1"></i> Guardar Apoderado
+                    </button>
+                </div>
+            </form>
         </div>
-        <div class="mb-3">
-            <label class="form-label">DNI</label>
-            <input type="text" class="form-control" th:field="*{dni}" maxlength="8" required>
-        </div>
-        <div class="mb-3">
-            <label class="form-label">Teléfono</label>
-            <input type="text" class="form-control" th:field="*{telefono}">
-        </div>
-        <div class="mb-3">
-            <label class="form-label">Email</label>
-            <input type="email" class="form-control" th:field="*{email}">
-        </div>
-        <button type="submit" class="btn btn-success">Guardar</button>
-        <a th:href="@{/apoderados}" class="btn btn-secondary">Cancelar</a>
-    </form>
+    </div>
 </div>
 </body>
 </html>

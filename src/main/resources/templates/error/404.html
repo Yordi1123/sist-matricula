@@ -1,13 +1,20 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{fragments/layout :: layout(~{::content}, 'Error 404')}">
+      th:replace="~{fragments/layout :: layout(~{::content}, 'Recurso no encontrado')}">
 <body>
 <div th:fragment="content">
-    <div class="alert alert-danger mt-4">
-        <h4 class="alert-heading">Recurso no encontrado</h4>
-        <p th:text="${mensaje}">Mensaje de error</p>
+    <div class="surface-card p-5 text-center mx-auto my-4" style="max-width: 560px; border-top: 4px solid var(--brand-tabasco);">
+        <div class="kpi-icon kpi-icon-tabasco mx-auto mb-3" style="width: 64px; height: 64px; font-size: 1.8rem;">
+            <i class="bi bi-exclamation-octagon-fill"></i>
+        </div>
+        <h1 class="font-editorial fw-bold h3 mb-2">Recurso no encontrado</h1>
+        <p class="mb-4" style="color: var(--ink-secondary);" th:text="${mensaje}">
+            El registro solicitado no existe o fue eliminado.
+        </p>
+        <a th:href="@{/admin}" class="btn btn-brand-primary">
+            <i class="bi bi-grid-1x2-fill me-1"></i> Volver al Dashboard
+        </a>
     </div>
-    <a th:href="@{/}" class="btn btn-secondary">Volver al inicio</a>
 </div>
 </body>
 </html>

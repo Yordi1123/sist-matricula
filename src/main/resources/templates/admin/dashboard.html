@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::content}, 'Dashboard')}">
+<body>
+<div th:fragment="content">
+
+    <!-- Encabezado de bienvenida -->
+    <div class="page-header-bar">
+        <div>
+            <h1 class="page-title font-editorial">Resumen Institucional</h1>
+            <p class="page-subtitle">
+                I.E. Experimental — UNS • Seguimiento general del proceso de matrícula 2026
+            </p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a th:href="@{/estudiantes/nuevo}" class="btn btn-brand-outline btn-sm d-inline-flex align-items-center gap-1">
+                <i class="bi bi-person-plus"></i> Nuevo Estudiante
+            </a>
+            <a th:href="@{/matriculas/nueva}" class="btn btn-brand-primary btn-sm d-inline-flex align-items-center gap-1">
+                <i class="bi bi-plus-circle-fill"></i> Nueva Matrícula
+            </a>
+        </div>
+    </div>
+
+    <!-- Tarjetas KPI -->
+    <div class="row g-3 mb-4 kpi-stagger">
+        <div class="col-sm-6 col-xl-3">
+            <div class="kpi-card kpi-tabasco">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <div class="kpi-label">Apoderados</div>
+                        <div class="kpi-value tabular-nums mt-1" th:text="${totalApoderados}">0</div>
+                    </div>
+                    <span class="kpi-icon kpi-icon-tabasco"><i class="bi bi-people-fill"></i></span>
+                </div>
+                <div class="small" style="color: var(--ink-muted);">
+                    Padres y tutores activos registrados
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-xl-3">
+            <div class="kpi-card kpi-tuscany">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <div class="kpi-label">Estudiantes</div>
+                        <div class="kpi-value tabular-nums mt-1" th:text="${totalEstudiantes}">0</div>
+                    </div>
+                    <span class="kpi-icon kpi-icon-tuscany"><i class="bi bi-mortarboard-fill"></i></span>
+                </div>
+                <div class="small tabular-nums" style="color: var(--ink-muted);">
+                    <span th:text="|Ini: ${estudiantesInicial} • Pri: ${estudiantesPrimaria} • Sec: ${estudiantesSecundaria}|">
+                        Ini: 0 • Pri: 0 • Sec: 0
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-xl-3">
+            <div class="kpi-card kpi-copper">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <div class="kpi-label">Matrículas 2026</div>
+                        <div class="kpi-value tabular-nums mt-1" th:text="${totalMatriculas}">0</div>
+                    </div>
+                    <span class="kpi-icon kpi-icon-copper"><i class="bi bi-journal-check"></i></span>
+                </div>
+                <div class="small tabular-nums" style="color: var(--ink-muted);">
+                    <span th:text="|Concluidas: ${conteoEstados[T(com.uns.iexperimental.model.EstadoMatricula).CONCLUIDO]} • Pendientes: ${conteoEstados[T(com.uns.iexperimental.model.EstadoMatricula).PENDIENTE]}|">
+                        Concluidas: 0 • Pendientes: 0
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-xl-3">
+            <div class="kpi-card kpi-brandy">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <div class="kpi-label">Recaudación</div>
+                        <div class="kpi-value tabular-nums mt-1"
+                             th:text="|S/ ${#numbers.formatDecimal(recaudacionTotal, 1, 'COMMA', 2, 'POINT')}|">S/ 0.00</div>
+                    </div>
+                    <span class="kpi-icon kpi-icon-brandy"><i class="bi bi-cash-stack"></i></span>
+                </div>
+                <div class="small" style="color: var(--ink-muted);">
+                    Total acumulado (excluye anuladas)
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenido principal en 2 columnas -->
+    <div class="row g-4">
+        <!-- Matrículas recientes -->
+        <div class="col-lg-8">
+            <div class="surface-card overflow-hidden h-100">
+                <div class="d-flex align-items-center justify-content-between px-4 py-3 border-bottom" style="border-color: var(--border-warm) !important;">
+                    <div>
+                        <h2 class="h6 fw-bold mb-0">Matrículas Recientes</h2>
+                        <small style="color: var(--ink-muted);">Últimos movimientos registrados en el sistema</small>
+                    </div>
+                    <a th:href="@{/matriculas}" class="btn btn-brand-outline btn-sm">Ver todas</a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-institutional">
+                        <thead>
+                        <tr>
+                            <th>Estudiante</th>
+                            <th>Nivel / Grado</th>
+                            <th>Fecha</th>
+                            <th>Monto</th>
+                            <th>Estado</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:if="${#lists.isEmpty(matriculasRecientes)}">
+                            <td colspan="5" class="text-center py-4" style="color: var(--ink-muted);">
+                                No hay matrículas registradas todavía.
+                            </td>
+                        </tr>
+                        <tr th:each="m : ${matriculasRecientes}">
+                            <td>
+                                <div class="fw-semibold" th:text="${m.estudiante.nombres} + ' ' + ${m.estudiante.apellidos}">Estudiante</div>
+                                <small style="color: var(--ink-muted);" th:text="|DNI: ${m.estudiante.dni}|">DNI</small>
+                            </td>
+                            <td>
+                                <span class="level-pill" th:text="${m.estudiante.nivel} + ' ' + ${m.estudiante.grado}">Primaria 5°</span>
+                            </td>
+                            <td class="tabular-nums" th:text="${m.fechaMatricula}">2026-02-15</td>
+                            <td class="fw-semibold tabular-nums"
+                                th:text="|S/ ${#numbers.formatDecimal(m.montoPagado, 1, 'COMMA', 2, 'POINT')}|">S/ 0.00</td>
+                            <td>
+                                <span th:if="${m.estado.name() == 'PENDIENTE'}" class="status-badge status-pendiente"><i class="bi bi-clock-fill"></i> Pendiente</span>
+                                <span th:if="${m.estado.name() == 'PAGADO'}" class="status-badge status-pagado"><i class="bi bi-credit-card-fill"></i> Pagado</span>
+                                <span th:if="${m.estado.name() == 'VALIDADO'}" class="status-badge status-validado"><i class="bi bi-patch-check-fill"></i> Validado</span>
+                                <span th:if="${m.estado.name() == 'CONCLUIDO'}" class="status-badge status-concluido"><i class="bi bi-check-circle-fill"></i> Concluido</span>
+                                <span th:if="${m.estado.name() == 'ANULADO'}" class="status-badge status-anulado"><i class="bi bi-x-circle-fill"></i> Anulado</span>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Columna derecha: Estados + Acciones rápidas -->
+        <div class="col-lg-4 d-flex flex-column gap-4">
+            <div class="surface-card p-4">
+                <h2 class="h6 fw-bold mb-1">Estado de Matrículas</h2>
+                <p class="small mb-3" style="color: var(--ink-muted);">Distribución por etapa del proceso</p>
+
+                <div class="d-flex flex-column gap-3">
+                    <div>
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span class="fw-semibold">Pendiente</span>
+                            <span class="tabular-nums" style="color: var(--ink-muted);"
+                                  th:text="|${conteoEstados[T(com.uns.iexperimental.model.EstadoMatricula).PENDIENTE]} (${porcentajeEstados[T(com.uns.iexperimental.model.EstadoMatricula).PENDIENTE]}%)|">0</span>
+                        </div>
+                        <div class="progress-warm">
+                            <div class="progress-bar bg-brand-brandy" role="progressbar"
+                                 th:style="|width: ${porcentajeEstados[T(com.uns.iexperimental.model.EstadoMatricula).PENDIENTE]}%; height: 100%;|"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span class="fw-semibold">Pagado</span>
+                            <span class="tabular-nums" style="color: var(--ink-muted);"
+                                  th:text="|${conteoEstados[T(com.uns.iexperimental.model.EstadoMatricula).PAGADO]} (${porcentajeEstados[T(com.uns.iexperimental.model.EstadoMatricula).PAGADO]}%)|">0</span>
+                        </div>
+                        <div class="progress-warm">
+                            <div class="progress-bar bg-brand-tuscany" role="progressbar"
+                                 th:style="|width: ${porcentajeEstados[T(com.uns.iexperimental.model.EstadoMatricula).PAGADO]}%; height: 100%;|"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span class="fw-semibold">Validado</span>
+                            <span class="tabular-nums" style="color: var(--ink-muted);"
+                                  th:text="|${conteoEstados[T(com.uns.iexperimental.model.EstadoMatricula).VALIDADO]} (${porcentajeEstados[T(com.uns.iexperimental.model.EstadoMatricula).VALIDADO]}%)|">0</span>
+                        </div>
+                        <div class="progress-warm">
+                            <div class="progress-bar bg-brand-copper" role="progressbar"
+                                 th:style="|width: ${porcentajeEstados[T(com.uns.iexperimental.model.EstadoMatricula).VALIDADO]}%; height: 100%;|"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span class="fw-semibold">Concluido</span>
+                            <span class="tabular-nums" style="color: var(--ink-muted);"
+                                  th:text="|${conteoEstados[T(com.uns.iexperimental.model.EstadoMatricula).CONCLUIDO]} (${porcentajeEstados[T(com.uns.iexperimental.model.EstadoMatricula).CONCLUIDO]}%)|">0</span>
+                        </div>
+                        <div class="progress-warm">
+                            <div class="progress-bar bg-brand-sage" role="progressbar"
+                                 th:style="|width: ${porcentajeEstados[T(com.uns.iexperimental.model.EstadoMatricula).CONCLUIDO]}%; height: 100%;|"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span class="fw-semibold">Anulado</span>
+                            <span class="tabular-nums" style="color: var(--ink-muted);"
+                                  th:text="|${conteoEstados[T(com.uns.iexperimental.model.EstadoMatricula).ANULADO]} (${porcentajeEstados[T(com.uns.iexperimental.model.EstadoMatricula).ANULADO]}%)|">0</span>
+                        </div>
+                        <div class="progress-warm">
+                            <div class="progress-bar bg-brand-tabasco" role="progressbar"
+                                 th:style="|width: ${porcentajeEstados[T(com.uns.iexperimental.model.EstadoMatricula).ANULADO]}%; height: 100%;|"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="surface-card p-4">
+                <h2 class="h6 fw-bold mb-3">Acciones Rápidas</h2>
+                <div class="d-flex flex-column gap-2">
+                    <a th:href="@{/matriculas/nueva}" class="quick-action-tile">
+                        <span class="kpi-icon kpi-icon-tabasco" style="width: 38px; height: 38px; font-size: 1rem;">
+                            <i class="bi bi-journal-plus"></i>
+                        </span>
+                        <div class="lh-sm">
+                            <div class="fw-semibold small">Registrar Matrícula</div>
+                            <small style="color: var(--ink-muted); font-size: 0.76rem;">Asignar año lectivo y pago</small>
+                        </div>
+                    </a>
+                    <a th:href="@{/estudiantes/nuevo}" class="quick-action-tile">
+                        <span class="kpi-icon kpi-icon-tuscany" style="width: 38px; height: 38px; font-size: 1rem;">
+                            <i class="bi bi-mortarboard"></i>
+                        </span>
+                        <div class="lh-sm">
+                            <div class="fw-semibold small">Nuevo Estudiante</div>
+                            <small style="color: var(--ink-muted); font-size: 0.76rem;">Asociar a nivel, grado y apoderado</small>
+                        </div>
+                    </a>
+                    <a th:href="@{/apoderados/nuevo}" class="quick-action-tile">
+                        <span class="kpi-icon kpi-icon-copper" style="width: 38px; height: 38px; font-size: 1rem;">
+                            <i class="bi bi-person-vcard"></i>
+                        </span>
+                        <div class="lh-sm">
+                            <div class="fw-semibold small">Nuevo Apoderado</div>
+                            <small style="color: var(--ink-muted); font-size: 0.76rem;">Registrar padre o tutor legal</small>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>
