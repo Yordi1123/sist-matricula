@@ -22,7 +22,7 @@ public class UsuarioDataInitializer implements CommandLineRunner {
     @Value("${app.admin.username:admin}")
     private String adminUsername;
 
-    @Value("${app.admin.password:Admin2026*}")
+    @Value("${app.admin.password:}")
     private String adminPassword;
 
     @Value("${app.admin.nombre:Dirección Académica}")
@@ -45,6 +45,10 @@ public class UsuarioDataInitializer implements CommandLineRunner {
                 log.info("Nombre del usuario administrador corregido a UTF-8: '{}'", adminNombre);
             }
         }, () -> {
+            if (adminPassword == null || adminPassword.isBlank()) {
+                log.warn("No se creó el usuario administrador '{}': define APP_ADMIN_PASSWORD en tu archivo .env", adminUsername);
+                return;
+            }
             Usuario admin = new Usuario();
             admin.setUsername(adminUsername);
             admin.setNombreCompleto(adminNombre);
