@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#69180B"/>
+      <stop offset="55%" stop-color="#9A2513"/>
+      <stop offset="100%" stop-color="#C76331"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5EBDD"/>
+      <stop offset="100%" stop-color="#D8B484"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bg)"/>
+  <rect x="6" y="6" width="52" height="52" rx="10" fill="none" stroke="#D8B484" stroke-opacity="0.65" stroke-width="2"/>
+  <text x="32" y="42" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="29" letter-spacing="-1" fill="url(#accent)">IE</text>
+</svg>

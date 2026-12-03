@@ -27,6 +27,7 @@ public class SecurityConfig {
                                 "/css/**",
                                 "/js/**",
                                 "/img/**",
+                                "/favicon.ico",
                                 "/actuator/health",
                                 "/actuator/health/**"
                         ).permitAll()
