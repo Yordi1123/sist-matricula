@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::content}, 'Inicio')}">
+<body>
+<div th:fragment="content">
+    <h1 class="mb-4">Sistema de Gestión de Matrículas - I.E. Experimental</h1>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Apoderados</h5>
+                    <p class="card-text">Gestiona los apoderados registrados en el sistema.</p>
+                    <a th:href="@{/apoderados}" class="btn btn-primary">Ir a Apoderados</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Estudiantes</h5>
+                    <p class="card-text">Gestiona los estudiantes matriculados.</p>
+                    <a th:href="@{/estudiantes}" class="btn btn-primary">Ir a Estudiantes</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Matrículas</h5>
+                    <p class="card-text">Registra y controla el estado de las matrículas.</p>
+                    <a th:href="@{/matriculas}" class="btn btn-primary">Ir a Matrículas</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

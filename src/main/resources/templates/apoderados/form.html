@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::content}, 'Apoderado')}">
+<body>
+<div th:fragment="content">
+    <h2 class="mb-4" th:text="${apoderado.id} != null ? 'Editar apoderado' : 'Nuevo apoderado'">Apoderado</h2>
+    <form th:action="@{/apoderados/guardar}" th:object="${apoderado}" method="post">
+        <input type="hidden" th:field="*{id}">
+        <div class="mb-3">
+            <label class="form-label">Nombres</label>
+            <input type="text" class="form-control" th:field="*{nombres}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Apellidos</label>
+            <input type="text" class="form-control" th:field="*{apellidos}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">DNI</label>
+            <input type="text" class="form-control" th:field="*{dni}" maxlength="8" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Teléfono</label>
+            <input type="text" class="form-control" th:field="*{telefono}">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" th:field="*{email}">
+        </div>
+        <button type="submit" class="btn btn-success">Guardar</button>
+        <a th:href="@{/apoderados}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
+</body>
+</html>

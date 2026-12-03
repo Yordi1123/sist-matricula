@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::content}, 'Apoderados')}">
+<body>
+<div th:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Apoderados</h2>
+        <a th:href="@{/apoderados/nuevo}" class="btn btn-success">Nuevo apoderado</a>
+    </div>
+    <table class="table table-striped table-bordered align-middle">
+        <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Nombres</th>
+            <th>Apellidos</th>
+            <th>DNI</th>
+            <th>Teléfono</th>
+            <th>Email</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="apoderado : ${apoderados}">
+            <td th:text="${apoderado.id}"></td>
+            <td th:text="${apoderado.nombres}"></td>
+            <td th:text="${apoderado.apellidos}"></td>
+            <td th:text="${apoderado.dni}"></td>
+            <td th:text="${apoderado.telefono}"></td>
+            <td th:text="${apoderado.email}"></td>
+            <td>
+                <a th:href="@{/apoderados/editar/{id}(id=${apoderado.id})}" class="btn btn-sm btn-primary">Editar</a>
+                <a th:href="@{/apoderados/eliminar/{id}(id=${apoderado.id})}" class="btn btn-sm btn-danger"
+                   onclick="return confirm('¿Está seguro de eliminar este apoderado?');">Eliminar</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

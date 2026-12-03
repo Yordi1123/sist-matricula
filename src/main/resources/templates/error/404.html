@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::content}, 'Error 404')}">
+<body>
+<div th:fragment="content">
+    <div class="alert alert-danger mt-4">
+        <h4 class="alert-heading">Recurso no encontrado</h4>
+        <p th:text="${mensaje}">Mensaje de error</p>
+    </div>
+    <a th:href="@{/}" class="btn btn-secondary">Volver al inicio</a>
+</div>
+</body>
+</html>

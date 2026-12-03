@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::content}, 'Estudiante')}">
+<body>
+<div th:fragment="content">
+    <h2 class="mb-4" th:text="${estudiante.id} != null ? 'Editar estudiante' : 'Nuevo estudiante'">Estudiante</h2>
+    <form th:action="@{/estudiantes/guardar}" th:object="${estudiante}" method="post">
+        <input type="hidden" th:field="*{id}">
+        <div class="mb-3">
+            <label class="form-label">Nombres</label>
+            <input type="text" class="form-control" th:field="*{nombres}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Apellidos</label>
+            <input type="text" class="form-control" th:field="*{apellidos}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">DNI</label>
+            <input type="text" class="form-control" th:field="*{dni}" maxlength="8" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Fecha de nacimiento</label>
+            <input type="date" class="form-control" th:field="*{fechaNacimiento}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Nivel</label>
+            <input type="text" class="form-control" th:field="*{nivel}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Grado</label>
+            <input type="text" class="form-control" th:field="*{grado}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Apoderado</label>
+            <select class="form-select" th:field="*{apoderado}" required>
+                <option value="">-- Seleccione un apoderado --</option>
+                <option th:each="a : ${apoderados}"
+                        th:value="${a.id}"
+                        th:text="${a.nombres} + ' ' + ${a.apellidos}"></option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-success">Guardar</button>
+        <a th:href="@{/estudiantes}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
+</body>
+</html>
